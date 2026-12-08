@@ -209,7 +209,12 @@
     /* quando arriva il footer, la bandiera flottante lascia il posto a quella del footer */
     var foot = document.querySelector('.foot');
     if (foot && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { b.classList.toggle('is-off', es[0].isIntersecting); }).observe(foot);
+      /* sul telefono la bandiera resta solo sulla hero: piu giu coprirebbe il testo (resta quella del footer) */
+      var inFoot = false, inHero = true, hero = document.querySelector('.hero'), mq = window.matchMedia('(max-width:900px)');
+      var wa = document.querySelector('.wa-float');
+      var upd = function () { b.classList.toggle('is-off', inFoot || (mq.matches && !inHero)); if (wa) wa.classList.toggle('is-off', inFoot); };
+      new IntersectionObserver(function (es) { inFoot = es[0].isIntersecting; upd(); }).observe(foot);
+      if (hero) new IntersectionObserver(function (es) { inHero = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -60% 0px' }).observe(hero);
     }
   }
 

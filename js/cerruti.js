@@ -178,7 +178,7 @@
 
   function reveal(el, extra) {
     gsap.from(pieces(el), Object.assign({
-      yPercent: 100, duration: 1.8, ease: EASE, stagger: 0.06,
+      yPercent: 130, duration: 1.8, ease: EASE, stagger: 0.06,
       scrollTrigger: { trigger: el, start: 'top 85%', once: true }
     }, extra || {}));
   }
@@ -214,7 +214,7 @@
     .to(['.loader-logo', num], { autoAlpha: 0, y: -10, duration: 0.9, stagger: 0.06, ease: 'power2.inOut' }, '+=0.3')
     .to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.5, ease: 'expo.inOut' }, '-=0.3')
     .from('.hero-photo', { scale: 1.2, duration: 2.8, ease: 'expo.out' }, '-=1.1')
-    .from(pieces(heroTitle), { yPercent: 100, duration: 1.9, ease: EASE, stagger: 0.035 }, '-=2.3')
+    .from(pieces(heroTitle), { yPercent: 130, duration: 1.9, ease: EASE, stagger: 0.035 }, '-=2.3')
     .from(['.hero-what', '.hero-where', '.hero-cue', '.nav', '.prenota'], { autoAlpha: 0, y: 12, duration: 1.4, stagger: 0.12, ease: 'power3.out' }, '-=1.3');
 
   // già vista in questa sessione: corre veloce; un tocco o un tasto la fanno correre in ogni caso
