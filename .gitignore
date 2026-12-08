@@ -1,0 +1,5 @@
+.DS_Store
+*.backup*
+_archive/
+CLAUDE.md
+.claude/

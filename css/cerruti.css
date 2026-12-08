@@ -1,0 +1,716 @@
+/* Direzione B · Carbone Caldo (Sartoria Style Guides, IT.06).
+   Layout: una sola colonna di capitoli a tutto schermo; il fondo cambia colore da un capitolo all'altro. */
+:root{
+  /* Palette calda della prima versione */
+  --nero:#161615;      /* nero caldo: carte, footer, bottoni */
+  --carta:#F6EFD7;     /* giallo paglierino: testo e fondi chiari */
+  /* alias: tutto ricade sui due colori */
+  --carbone:#1E1D1C;   /* carbone caldo, più scuro per la leggibilità */
+  --navy:var(--nero);
+  --inchiostro:var(--nero);
+  --lino:#EBCB62;
+  --giallo:#EBCB62;   /* tutto il testo chiaro: il giallo delle nicchie illuminate */
+  /* Gerarchia del testo chiaro: 1 titoli → 4 note */
+  --titolo:#EBCB62;    /* 1 · titoli e affermazioni */
+  --accento:#EFE8DA;   /* 2 · sottotitoli, accenti in corsivo, navigazione, link */
+  --corpo:#EFE8DA;     /* 3 · testo corrente */
+  --nota:#EFE8DA;      /* 4 · etichette, didascalie, note legali */
+  --testo:var(--corpo);
+  --muto:var(--nota);
+  --riga:rgb(246 239 215 / .16);
+  --disp:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
+  --serif:"Libre Caslon Text",Georgia,serif;
+  --sans:"Alegreya Sans","Gill Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --nav:72px; --g:clamp(16px,4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--carbone)}
+body{background:var(--carbone);color:var(--testo);font:400 clamp(17px,1.2vw,19px)/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--lino);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;color:var(--titolo);text-wrap:balance;line-height:1.02;letter-spacing:-.01em}
+
+/* Testo diviso dallo script */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin:0 -.02em -.14em}
+.w>i,.c{display:inline-block;font-style:inherit;will-change:transform}
+
+/* LOADER: il marchio, la riga in corsivo, gli anni */
+.loader{display:none}
+.motion .loader{display:grid;place-items:center;align-content:center;gap:22px;position:fixed;inset:0;z-index:100;background:var(--carbone);text-align:center;padding:0 var(--g);animation:loader-safety .6s 6s forwards}
+.loader-logo{width:clamp(150px,16vw,230px);height:auto}
+.loader-num{font:400 .78rem/1 var(--mono);letter-spacing:.3em;color:var(--nota);font-variant-numeric:tabular-nums}
+@keyframes loader-safety{to{opacity:0;visibility:hidden}}
+
+/* NAV: capitoli attorno al marchio, filetto paglierino sopra, imbastitura sotto */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);padding:0 var(--g);color:var(--accento);background:linear-gradient(180deg,rgb(30 29 28 / .5),rgb(30 29 28 / 0));transition:background-color .6s var(--ease)}
+.nav::before{content:"";position:absolute;left:var(--g);right:var(--g);top:0;height:1px;background:var(--carta);opacity:.55}
+.nav.solid{background-color:rgb(30 29 28 / .92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav-side{display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);font:400 .74rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.nav-side a{position:relative;padding:8px 0;text-decoration:none;color:var(--accento);transition:color .4s}
+.nav-side a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--carta);transform:scaleX(0);transform-origin:100% 50%;transition:transform .7s var(--ease)}
+.nav-side a:hover,.nav-side a.is-active{color:var(--titolo)}
+.nav-side a:hover::after,.nav-side a.is-active::after{transform:scaleX(1);transform-origin:0 50%}
+.nav-logo{display:block;line-height:0;margin-right:auto}
+.nav-logo img{height:44px;width:auto;filter:drop-shadow(0 1px 6px rgb(30 26 22 / .55))}
+.wa-float{display:none}
+.nav-burger{display:none;align-items:center;gap:10px;min-height:44px;background:none;border:0;color:var(--accento);font:400 .9rem/1 var(--serif);cursor:pointer;padding:10px 0}
+.burger-lines{position:relative;width:22px;height:9px}
+.burger-lines::before,.burger-lines::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .6s var(--ease)}
+.burger-lines::before{top:0}.burger-lines::after{bottom:0}
+.nav-burger[aria-expanded="true"] .burger-lines::before{transform:translateY(4px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] .burger-lines::after{transform:translateY(-4px) rotate(-45deg)}
+
+.menu{position:fixed;inset:0;z-index:45;background:var(--carbone);padding:calc(var(--nav) + 24px) var(--g) 32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;overflow-y:auto}
+.menu[hidden]{display:none}
+@media (min-width:901px){.menu{display:none!important}}
+.menu nav{display:grid}
+.menu nav a{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid var(--riga);font:400 clamp(1.9rem,8vw,3rem)/1.1 var(--disp);color:var(--accento);text-decoration:none}
+.menu-foot{font:italic 400 .95rem/1.6 var(--serif);color:var(--accento)}
+
+/* Segno di capitolo: solo il nome, in corsivo */
+.chap{font:italic 400 clamp(1rem,1.2vw,1.15rem)/1 var(--serif);color:var(--nota)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:999px;text-decoration:none;font:400 1rem/1.2 var(--serif);letter-spacing:.03em;border:1px solid transparent;transition:background-color .4s,color .4s,border-color .4s}
+.btn>span{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+.btn-ink{background:var(--nero);color:var(--accento)}
+.btn-ink:hover{background:rgb(30 29 28 / .82)}
+.btn-line{border-color:var(--nero);color:var(--nero)}
+.btn-line:hover{background:var(--nero);color:var(--titolo)}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(30 29 28 / .62) 0,rgb(30 29 28 / .3) 45%,transparent 72%),linear-gradient(180deg,rgb(30 29 28 / .5) 0,transparent 24%,transparent 38%,rgb(30 29 28 / .92) 100%);pointer-events:none}
+.hero-copy{position:absolute;left:var(--g);right:var(--g);bottom:clamp(64px,10vh,120px);display:grid;gap:clamp(14px,2vw,24px)}
+.hero-title{font-size:clamp(3.4rem,10.5vw,12.5rem);line-height:.9;letter-spacing:-.02em;max-width:9ch}
+.hero-what{font:400 clamp(1.15rem,1.9vw,1.75rem)/1.3 var(--serif);color:var(--accento)}
+.hero-where{font:italic 400 clamp(1rem,1.4vw,1.3rem)/1.4 var(--serif);color:var(--accento)}
+.hero-cue{position:absolute;left:0;right:0;bottom:0;height:64px;font:400 .68rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accento);display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-cue::after{content:"";width:1px;height:56px;background:currentColor;transform-origin:50% 0;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+
+/* 01 MANIFESTO */
+.manifesto{position:relative;display:grid;place-items:center;padding:clamp(130px,13vw,200px) var(--g) clamp(70px,8vw,120px);overflow:hidden}
+.manifesto>.chap{position:absolute;left:var(--g);top:clamp(48px,5vw,72px)}
+.mf-year{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(10rem,40vw,42rem)/.8 var(--disp);color:transparent;-webkit-text-stroke:1px var(--riga);white-space:nowrap;pointer-events:none;user-select:none}
+.mf-text{position:relative;max-width:21ch;font:400 clamp(2rem,4.6vw,4.8rem)/1.12 var(--disp);color:var(--titolo);text-align:center;text-wrap:balance}
+
+/* 02 FAMIGLIA */
+.famiglia{padding:clamp(24px,3vw,48px) var(--g) clamp(64px,7vw,110px);display:grid;gap:clamp(32px,4vw,60px)}
+.fam-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,110px);align-items:end}
+.fam-title{font-size:clamp(2.8rem,7vw,7.4rem)}
+.fam-copy{display:grid;gap:clamp(28px,3vw,44px);min-width:0}
+.quote{border-left:2px solid var(--lino);padding:4px 0 4px clamp(18px,2vw,28px)}
+.quote p{font:italic 400 clamp(1.35rem,2.1vw,2rem)/1.45 var(--serif);color:var(--nota);max-width:30ch}
+
+/* Il filo: le date dichiarate, cucite in proporzione agli anni */
+.filo{position:relative;list-style:none;height:clamp(200px,16vw,240px);margin-top:clamp(32px,4vw,64px)}
+.filo-line{position:absolute;left:0;right:0;top:50%;height:1px;background:rgb(246 239 215 / .4);transform-origin:0 50%}
+.nodo{position:absolute;left:calc(var(--at) * 1%);top:50%;display:grid;gap:6px;width:max-content;max-width:min(260px,40vw)}
+.nodo::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--carta)}
+.nodo.up{bottom:50%;top:auto;padding-bottom:22px}
+.nodo.up::before{top:auto;bottom:-4px}
+/* 1948: un punto apre il filo, al posto del trattino */
+.nodo.dn{padding-top:22px}
+.nodo.end{transform:translateX(-100%);text-align:right}
+.nodo.end::before{left:auto;right:-4px}
+.nodo strong{font:400 clamp(1.5rem,2.4vw,2.2rem)/1 var(--disp);color:var(--titolo)}
+.nodo span{font:400 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--nota)}
+
+/* 03 ATELIER */
+.atelier{position:relative;height:100vh;height:100svh;overflow:hidden}
+.atelier>.chap{position:absolute;z-index:3;left:var(--g);top:calc(var(--nav) + 32px);color:var(--nota)}
+.ate-frame{position:absolute;inset:0;overflow:hidden}
+.ate-frame img{width:100%;height:100%;object-fit:cover}
+.ate-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(30 29 28 / .85),transparent 55%)}
+.ate-copy{position:absolute;left:var(--g);right:var(--g);bottom:clamp(40px,8vh,96px);z-index:2;display:grid;gap:16px}
+.ate-title{font-size:clamp(2.6rem,6.6vw,7rem);max-width:14ch}
+.ate-sub{font:italic 400 clamp(1rem,1.4vw,1.3rem)/1.4 var(--serif);color:var(--accento)}
+
+/* 04 LANIFICI */
+.lanifici{padding-block:clamp(72px,9vw,130px);overflow:hidden}
+.lanifici>.chap{padding:0 var(--g);margin-bottom:28px}
+.lan-title{padding:0 var(--g);font-size:clamp(2.6rem,6.6vw,7rem);max-width:12ch;margin-bottom:clamp(32px,4vw,60px)}
+.marquee{display:grid;gap:.06em;white-space:nowrap}
+.mq-row{display:flex;overflow:hidden}
+.mq-inner{display:flex;flex:none;will-change:transform}
+.mq-inner span{flex:none;padding-right:.25em}
+.mq-row{font:400 clamp(3rem,8.6vw,9rem)/1.08 var(--disp);color:var(--nota)}
+.mq-row.rev{font:italic 400 clamp(2.4rem,7vw,7.4rem)/1.12 var(--serif);color:var(--nota)}
+.lan-note{padding:0 var(--g);margin-top:clamp(24px,3vw,40px);font:italic 400 clamp(1rem,1.3vw,1.2rem)/1.5 var(--serif);color:var(--accento);text-align:right}
+
+/* UNA FRASE DEL SITO, DA SOLA */
+.detto{display:grid;place-items:center;padding:clamp(80px,10vw,150px) var(--g)}
+.detto{color:var(--nero)}
+.detto-text{max-width:17ch;font:italic 400 clamp(2.4rem,6.4vw,7rem)/1.1 var(--serif);color:var(--nero);text-align:center;text-wrap:balance}
+
+/* 05 MADE TO MEASURE: tre carte sfalsate, lo scroll non si ferma */
+.misura{padding:clamp(64px,8vw,110px) var(--g) clamp(64px,7vw,110px)}
+.mis-head{display:grid;gap:clamp(16px,2vw,24px);margin-bottom:clamp(32px,4vw,60px)}
+.mis-title{font-size:clamp(3rem,9vw,10rem)}
+.cards{display:grid;gap:clamp(24px,4vw,64px)}
+.card{width:86%;min-height:clamp(360px,56vh,520px);display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;background:var(--nero);border:1px solid var(--riga)}
+.card:nth-child(even){margin-left:auto;grid-template-columns:1fr 1.25fr}
+.card:nth-child(even) .card-img{order:2}
+.card-img{position:relative;overflow:hidden;min-height:0}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.card-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4.5vw,72px);min-width:0}
+.card p{max-width:20ch;font:italic 400 clamp(1.45rem,2.3vw,2.35rem)/1.32 var(--serif);color:var(--corpo);text-wrap:pretty}
+
+/* 06 CERIMONIA */
+.cerimonia{padding:clamp(72px,9vw,130px) var(--g)}
+.cerimonia>.chap{margin-bottom:28px}
+.cer-head{display:grid;gap:clamp(20px,2.4vw,32px);margin-bottom:clamp(40px,5vw,80px)}
+.cer-title{font-size:clamp(2.6rem,6.6vw,7rem);max-width:16ch}
+.cer-title em{font-family:var(--serif);font-style:italic;color:var(--titolo)}
+.cer-sub{font:400 clamp(1.1rem,1.4vw,1.3rem)/1.55 var(--sans);color:var(--corpo);max-width:40ch}
+.cer-side{display:grid;gap:10px}
+.cer-awards{font:400 .75rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nota)}
+.cer-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,96px);align-items:start}
+.cer-card{display:grid;gap:20px;text-decoration:none}
+.cer-card:nth-child(2){margin-top:clamp(40px,7vw,120px)}
+.cer-img{display:block;overflow:hidden;aspect-ratio:2/3;max-width:100%}
+.cer-img img{width:100%;height:118%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cer-card:hover .cer-img img{transform:scale(1.04)}
+.cer-name{justify-self:start;padding-bottom:6px;font:italic 400 clamp(1.6rem,3vw,3rem)/1.1 var(--serif);color:var(--accento);background:linear-gradient(var(--carta),var(--carta)) 0 100%/0 1px no-repeat;transition:background-size .8s var(--ease)}
+.cer-card:hover .cer-name{background-size:100% 1px}
+
+/* I NOSTRI BRAND: la selezione di marchi, detta piano */
+.marche{padding:clamp(72px,9vw,130px) var(--g) clamp(40px,5vw,72px);display:grid;gap:clamp(24px,3vw,40px)}
+.mar-title{font-size:clamp(2.2rem,4.6vw,4.6rem)}
+/* loghi su due file che scorrono in versi opposti; tutti in avorio */
+.marche{overflow:hidden}
+.br-marquee{display:grid;gap:clamp(22px,3vw,44px);margin-inline:calc(var(--g) * -1)}
+.br-row{overflow:hidden}
+.br-track{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:20px 0;padding:0 var(--g)}
+.br-track li{flex:none;display:flex;align-items:center;justify-content:center;height:clamp(46px,5vw,64px);margin-right:clamp(52px,6vw,104px)}
+.br-logo img{display:block;height:62%;width:auto;max-width:230px;object-fit:contain;filter:brightness(0) invert(.88) sepia(.15) saturate(1.5);opacity:1}
+.br-tall img{height:88%}
+.br-s img{height:50%}
+.br-xs img{height:34%}
+.br-word{font:400 clamp(1.2rem,1.9vw,1.7rem)/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--nota)}
+.br-marquee.is-loop .br-track{flex-wrap:nowrap;width:max-content;padding:0;animation:br-run var(--br-dur,70s) linear infinite}
+.br-marquee.is-loop .br-row.rev .br-track{animation-direction:reverse}
+.br-marquee.is-loop:hover .br-track{animation-play-state:paused}
+@keyframes br-run{to{transform:translateX(-50%)}}
+.mar-shop{justify-self:start;padding:8px 0;font:400 .78rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--accento);text-decoration:none;border-bottom:1px solid var(--carta)}
+
+/* RECENSIONI: nastro continuo, si ferma al passaggio del mouse */
+.recensioni{padding:clamp(48px,6vw,96px) 0 clamp(72px,9vw,130px);overflow:hidden}
+.rv-head{padding:0 var(--g);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:clamp(28px,3.5vw,48px)}
+.rv-score{display:flex;align-items:baseline;gap:14px}
+.rv-num{font:400 clamp(3.4rem,7vw,6.4rem)/.9 var(--disp);color:var(--nota)}
+.rv-stars{letter-spacing:.12em;color:var(--accento)}
+.rv-count{font:italic 400 clamp(1rem,1.3vw,1.2rem)/1.4 var(--serif);color:var(--accento);text-underline-offset:4px;text-decoration-thickness:1px}
+.rv-marquee{overflow-x:auto;scrollbar-width:none;padding:0 var(--g)}
+.rv-marquee::-webkit-scrollbar{display:none}
+.rv-track{list-style:none;display:flex;align-items:flex-start;width:max-content}
+.rv-card{flex:none;width:clamp(272px,28vw,380px);margin-right:clamp(16px,2vw,28px);display:grid;align-content:start;gap:16px;padding:clamp(22px,2.4vw,32px);background:var(--nero);border:1px solid var(--riga)}
+.rv-card .rv-stars{font-size:.85rem}
+.rv-card blockquote p{font:italic 400 clamp(1.05rem,1.25vw,1.2rem)/1.5 var(--serif);color:var(--corpo)}
+.rv-name{font:400 .75rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nota)}
+/* con lo script: nastro infinito, trascinabile (mouse, dito, trackpad); lo scroll verticale della pagina resta libero */
+.rv-marquee.is-loop{overflow:hidden;padding:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rv-marquee.is-loop.is-drag{cursor:grabbing}
+.rv-marquee.is-loop .rv-track{will-change:transform}
+
+/* 07 APPUNTAMENTO (fondo carta) */
+.appuntamento{padding:clamp(72px,9vw,130px) var(--g);display:grid;gap:clamp(24px,3vw,40px);color:var(--nero)}
+.appuntamento .chap{color:var(--inchiostro)}
+.app-title{color:var(--nero);font-size:clamp(2.6rem,7.4vw,8.4rem);max-width:15ch}
+.app-actions{display:flex;flex-wrap:wrap;gap:16px}
+.app-info{display:grid;gap:10px;padding-top:clamp(24px,3vw,40px);border-top:1px solid rgb(30 29 28 / .2);max-width:60ch}
+.app-info div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.app-info dt{font:400 clamp(1rem,1.2vw,1.15rem)/1.5 var(--serif);color:var(--nero)}
+.app-info dd{font:italic 400 clamp(1rem,1.2vw,1.15rem)/1.5 var(--serif);color:rgb(30 29 28 / .6)}
+
+/* FOOTER */
+.foot{background:var(--nero);padding:40px var(--g) 20px;display:grid;gap:16px;justify-items:center;text-align:center;font-size:1rem}
+.foot-logo{width:84px;height:auto}
+.foot a{text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--riga)}
+.foot a:hover{color:var(--titolo)}
+.foot-social{display:flex;gap:14px;justify-content:center}
+.foot-social a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--riga);color:var(--accento);transition:background-color .4s,color .4s,border-color .4s}
+.foot-social a:hover{background:var(--carta);color:var(--nero);border-color:var(--carta)}
+.foot-legal{font:400 .75rem/1.6 var(--mono);color:var(--nota)}
+@media (min-width:901px){
+  .foot{grid-template-columns:auto 1fr auto;align-items:center;gap:16px 48px;padding:32px var(--g) 18px}
+  .foot-links{justify-self:center;order:2}
+  .foot-social{justify-self:end;order:3}
+  .foot-legal{order:4;grid-column:1/-1;justify-self:stretch;padding-top:14px;border-top:1px solid var(--riga)}
+}
+
+@media (max-width:900px){
+  .nav{gap:20px}
+  .nav-l,.nav-r{display:none}
+  .nav-logo img{height:34px}
+  .nav-burger{display:flex}
+  .fam-grid{grid-template-columns:1fr}
+  .filo{height:auto;display:grid;gap:22px;padding-left:22px}
+  .filo-line{left:0;right:auto;top:0;bottom:0;width:1px;height:auto;transform-origin:50% 0}
+  .nodo,.nodo.up,.nodo.dn,.nodo.end{position:relative;left:auto;top:auto;bottom:auto;transform:none;text-align:left;padding:0;width:auto;max-width:none}
+  .nodo::before,.nodo.up::before,.nodo.end::before{left:-26px;right:auto;top:calc(.5em - 4px);bottom:auto;width:9px;height:9px;border-radius:50%}
+  .nodo.up::before{left:-26px;top:calc(.5em - 4px);width:9px;height:9px;border-radius:50%}
+  .mis-title{font-size:2.8rem}
+  .card,.card:nth-child(even){width:100%;min-height:0;grid-template-columns:1fr}
+  .card:nth-child(even) .card-img{order:0}
+  .card-img{aspect-ratio:4/3}
+  .card-copy{gap:10px}
+  .cer-grid{gap:16px}
+  .hero-cue{display:none}
+  .foot{padding:32px var(--g) 88px;gap:14px}
+  .foot-logo{width:76px}
+  /* Prenota: su telefono sta nella barra, mai sopra i contenuti */
+  .prenota{display:none}
+  .nav{gap:12px}
+  /* WhatsApp: pulsante flottante in basso a destra, solo su telefono */
+  .wa-float{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:44;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 8px 22px -6px rgb(0 0 0 / .55);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;-webkit-tap-highlight-color:transparent}
+  .wa-float:hover,.wa-float:focus-visible{transform:scale(1.12);box-shadow:0 12px 28px -6px rgb(0 0 0 / .6)}
+  .wa-float:active{transform:scale(1.2)}
+  .burger-label{display:none}
+  .nav-burger{min-width:44px;justify-content:center}
+  /* ritmo verticale unico */
+  .manifesto{padding:104px var(--g) 56px}
+  .manifesto>.chap{top:40px}
+  .famiglia{padding-bottom:64px}
+  .lanifici{padding-block:64px}
+  .detto{padding:72px var(--g)}
+  .misura,.cerimonia,.appuntamento{padding:64px var(--g)}
+  .marche{padding:24px var(--g) 24px;gap:20px}
+  .misura{padding-bottom:24px}
+  .recensioni{padding:32px 0 64px}
+  /* scala dei testi su telefono */
+  .mf-text{font-size:1.75rem}
+  .mq-row{font-size:2.4rem}
+  .mq-row.rev{font-size:2rem}
+  .card p{font-size:1.25rem;max-width:none}
+  .card-copy{padding:24px}
+  .cer-title{font-size:min(2.5rem,10vw)}
+  .cer-name{font-size:1.3rem}
+  .cer-card{gap:12px}
+  .mar-title{font-size:2.2rem}
+  }
+@media (prefers-reduced-motion:reduce){
+  .hero-cue::after{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* PRENOTA: pillola fissa in basso a destra, con la cucitura interna */
+.prenota{position:fixed;right:var(--g);bottom:clamp(16px,3vw,32px);z-index:44;padding:15px 30px;border-radius:999px;background:var(--carta);color:var(--nero);text-decoration:none;font:400 .78rem/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;transition:background-color .5s var(--ease),color .5s var(--ease)}
+.prenota:hover,.prenota.inv{background:var(--nero);color:var(--nota);box-shadow:inset 0 0 0 1px rgb(246 239 215 / .3)}
+.prenota.inv:hover{background:var(--carta);color:var(--nero)}
+
+/* ECCELLENZA SARTORIALE in orizzontale: la sezione si ferma, le tre carte scorrono di lato */
+@media (min-width:901px){
+  .motion .misura{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3vw,44px);padding:calc(var(--nav) + 16px) 0 clamp(24px,4vh,48px);overflow:hidden}
+  .motion .mis-head{margin:0;padding:0 var(--g)}
+  .motion .mis-title{font-size:clamp(3rem,6.4vw,7.4rem)}
+  .motion .cards{display:flex;gap:clamp(24px,3vw,48px);width:max-content;padding:0 var(--g);flex:1 1 auto;min-height:0;max-height:620px;will-change:transform}
+  .motion .card,.motion .card:nth-child(even){width:min(66vw,1040px);min-height:0;height:100%;margin:0;border:0}
+}
+
+/* Senza animazioni il colore di fondo sta sulle sezioni */
+html:not(.motion) .nav{background-color:rgb(30 29 28 / .92)}
+html:not(.motion) [data-bg="nero"]{background:var(--carbone)}
+html:not(.motion) [data-bg="carta"]{background:var(--carta)}
+
+
+/* PRENOTA su schermi larghi: più presente */
+@media (min-width:901px){
+  .prenota{padding:19px 38px;font-size:.86rem;letter-spacing:.2em;box-shadow:0 14px 34px -10px rgb(0 0 0 / .6),0 0 0 1px rgb(246 239 215 / .55)}
+  .prenota{overflow:hidden;isolation:isolate}
+/* lampo interno: una lama del giallo dei testi attraversa la pillola, lenta, poi riposa */
+.prenota::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgb(235 203 98 / .0) 38%,rgb(235 203 98 / .95) 50%,rgb(235 203 98 / .0) 62%,transparent 70%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:multiply;animation:prenota-glint 24s cubic-bezier(.45,0,.55,1) 2s infinite}
+.prenota:hover::after,.prenota.inv::after{mix-blend-mode:normal;opacity:.35}
+@keyframes prenota-glint{0%{background-position:150% 0}70%,100%{background-position:-50% 0}}
+  
+}
+@keyframes prenota-ring{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.28,1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.prenota::after{animation:none;opacity:0}}
+
+/* Lingua: si vede solo la bandiera della lingua non visualizzata, in basso a sinistra */
+.lang-flag{position:fixed;left:var(--g);bottom:clamp(16px,3vw,32px);z-index:44;width:24px;height:24px;padding:0;border:0;border-radius:50%;overflow:visible;cursor:pointer;background:var(--nero);box-shadow:0 0 0 1px rgb(246 239 215 / .7),0 3px 10px rgb(0 0 0 / .35);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lang-flag svg{display:block;width:100%;height:100%;border-radius:50%}
+.lang-flag::before{content:"";position:absolute;inset:-10px}
+.lang-flag:hover,.lang-flag:active{transform:scale(1.2)}
+@media (min-width:901px){.lang-flag{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility .3s}.lang-flag.is-off{opacity:0;visibility:hidden;pointer-events:none}}
+.lang-flag:focus-visible{outline:2px solid var(--lino);outline-offset:4px}
+@media (max-width:900px){.lang-flag{left:20px;bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+/* NAV · contemporanea: si stringe allo scroll, punto sulla sezione corrente, sottolineatura dal centro, Shop Online esterno */
+.nav{transition:background-color .6s var(--ease),height .6s var(--ease)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgb(246 239 215 / .14);opacity:0;transition:opacity .6s var(--ease)}
+.nav.solid::after{opacity:1}
+.nav-logo img{transition:height .6s var(--ease)}
+@media (min-width:901px){
+  .nav.solid{height:56px}
+  .nav.solid .nav-logo img{height:34px}
+}
+.nav-side a::after{transform-origin:50% 50%!important;transition:transform .8s var(--ease)}
+.nav-side a.is-active::after{transform:scaleX(0)}
+.nav-side a:hover::after{transform:scaleX(1)}
+.nav-side a:hover,.nav-side a.is-active{color:var(--nota)}
+.nav-side a::before{content:"";position:absolute;left:50%;bottom:-9px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--carta);transform:scale(0);opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.nav-side a.is-active::before{transform:scale(1);opacity:1}
+.nav-sep{width:1px;height:14px;background:rgb(246 239 215 / .3)}
+.nav-out{display:inline-flex;align-items:center;gap:6px}
+.nav-arrow{font-family:var(--sans);font-size:.95em;letter-spacing:0;transition:transform .5s var(--ease)}
+.nav-out:hover .nav-arrow{transform:translate(2px,-2px)}
+
+/* Heritage: l'ultimo nodo della linea del tempo, un anello aperto — la storia continua */
+.filo-more{gap:0}
+.filo-more::before{background:transparent!important;box-shadow:inset 0 0 0 1px var(--carta)}
+.filo-more .mar-shop{color:var(--nota)}
+.filo-arrow{display:inline-block;margin-left:10px;transition:transform .5s var(--ease)}
+.filo-more .mar-shop:hover .filo-arrow{transform:translateX(4px)}
+.filo-more .mar-shop{text-decoration:none}
+.filo-word{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (max-width:900px){.filo-more::before{top:calc(50% - 4px)!important}}
+
+/* Footer: Prenota si incastra accanto ai social; la pillola flottante si ritira quando arriva il footer */
+.foot-social{align-items:center}
+.foot-social .foot-book{width:auto;height:auto;border:0;position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 30px;margin-left:10px;border-radius:999px;background:var(--carta);color:var(--nero)!important;text-decoration:none!important;font:400 .78rem/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;overflow:hidden;isolation:isolate;transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
+.foot-social .foot-book::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgb(235 203 98 / .0) 38%,rgb(235 203 98 / .95) 50%,rgb(235 203 98 / .0) 62%,transparent 70%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:multiply;animation:prenota-glint 24s cubic-bezier(.45,0,.55,1) 2s infinite}
+.foot-social .foot-book:hover{background:transparent;color:var(--nota)!important;box-shadow:inset 0 0 0 1px var(--carta)}
+.foot-social .foot-book:hover::after{opacity:0}
+.prenota.is-docked{opacity:0!important;visibility:hidden!important;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.foot-book::after{animation:none;opacity:0}}
+
+/* SISTEMA TIPOGRAFICO · tre voci, ognuna con un compito
+   1 · Caslon tondo, la voce: titoli (Display) e testo di lettura (Text).
+   2 · Caslon corsivo, l'accento: sottotitoli, citazioni, parole dei clienti, note.
+   3 · Plex Mono, l'indice: tutto ciò che si clicca o che etichetta, cioè link, bottoni,
+       capitoli, didascalie, dati, note legali.
+   Eccezione voluta: le voci del menu a tutto schermo restano in Display, sono titoli. */
+body{font-family:var(--serif)}
+.hero-what,.cer-sub,.card p,.app-info dt,.br-word{font-family:var(--serif);font-style:normal}
+.br-word{font-family:var(--disp)}
+.card p{font-size:clamp(1.2rem,1.75vw,1.75rem);line-height:1.45}
+.cer-sub{font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.hero-where,.quote p,.detto-text,.ate-sub,.lan-note,.mq-row.rev,.cer-title em,.cer-name,.rv-card blockquote p,.app-info dd,.menu-foot{font-family:var(--serif);font-style:italic}
+.nav-side,.nav-burger,.nav-prenota,.btn,.prenota,.foot-social .foot-book,.mar-shop,.rv-count,.chap,.foot-links,.nav-arrow,.filo-arrow,.loader-num,.hero-cue,.nodo span,.cer-awards,.rv-name,.foot-legal{font-family:var(--mono);font-style:normal}
+.nav-side{font-size:.7rem;letter-spacing:.14em}
+.nav-burger{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-prenota{font-size:.68rem;letter-spacing:.14em}
+.btn{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.prenota,.foot-social .foot-book{letter-spacing:.16em}
+.foot-social .foot-book{font-size:.74rem}
+.mar-shop{font-size:.74rem;letter-spacing:.16em}
+.chap{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.2}
+.rv-count{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.foot-links{font-size:.76rem;letter-spacing:.02em}
+.filo-more .filo-word{text-decoration:none}
+
+/* GIALLO · trattato come ottone, non come vernice.
+   Tono "miele" (#EBCB62) invece del giallo limone, e sui titoli una doratura verticale appena percettibile:
+   chiaro in alto, più caldo in basso, come le insegne dorate. Il fondo della sfumatura non scende sotto
+   #E6C45C, così i titoli sopra le foto restano oltre 3:1. */
+:root{--oro:linear-gradient(180deg,#F4DB80 0%,#EBCB62 52%,#E6C45C 100%)}
+:is([data-bg="nero"] :is(h1,h2,h3):not(.hero-h),.hero-title,.mf-text,.nodo strong,.bz h1):not(:has(.vh)):not(.vh),:is([data-bg="nero"] :is(h1,h2,h3):not(.hero-h),.hero-title,.mf-text,.nodo strong,.bz h1):not(:has(.vh)):not(.vh) *,:is([data-bg="nero"] :is(h1,h2,h3):not(.hero-h),.hero-title,.mf-text,.nodo strong,.bz h1):has(> .vh) > [aria-hidden="true"] :not(:has(*)){background-image:var(--oro);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-block:.16em;margin-block:-.16em}
+
+/* Prenota: il lampo d'oro passa solo al passaggio del mouse, una volta, lento; a riposo la pillola è ferma */
+.prenota::after,.foot-social .foot-book::after{animation:none;opacity:0;background-position:150% 0}
+.prenota:hover{background:var(--carta);color:var(--nero)}
+.foot-social .foot-book:hover{background:var(--carta);color:var(--nero)!important;box-shadow:none}
+.prenota:hover::after,.foot-social .foot-book:hover::after{opacity:1;mix-blend-mode:multiply;animation:prenota-glint-hover 3s cubic-bezier(.37,0,.63,1) forwards}
+@keyframes prenota-glint-hover{from{background-position:150% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion: reduce){.prenota:hover::after,.foot-social .foot-book:hover::after{animation:none;opacity:0}}
+
+/* Bandiera: nel footer accanto al logo; quella flottante si ritira quando arriva il footer (anche su telefono) */
+.lang-flag{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility .3s}
+.lang-flag.is-off{opacity:0;visibility:hidden;pointer-events:none}
+.foot-brand{display:inline-flex;align-items:center;gap:22px}
+.lang-flag.in-foot{position:relative;left:auto;bottom:auto;z-index:auto;opacity:1;visibility:visible;pointer-events:auto;flex:none}
+
+/* TITOLI · allineati a sinistra, una sola misura per tutti i titoli di sezione, a capo bilanciati, stessa distanza dal contenuto */
+:root{--t-size:clamp(2.6rem,6.6vw,7rem);--t-gap:clamp(32px,4vw,60px)}
+h1,h2,h3,.mf-text,.detto-text,.quote p{text-wrap:balance}
+.fam-title,.ate-title,.lan-title,.mis-title,.motion .mis-title,.cer-title,.mar-title,.app-title{font-size:var(--t-size)}
+.mf-text,.detto-text{font-size:clamp(2.2rem,5vw,5.4rem)}
+.lan-title,.mis-head{margin-bottom:var(--t-gap)}
+.cer-head{margin-bottom:var(--t-gap)}
+.marche,.appuntamento{gap:var(--t-gap)}
+.lanifici>.chap,.cerimonia>.chap{margin-bottom:28px}
+@media (max-width:600px){
+  .fam-title,.ate-title,.lan-title,.mis-title,.motion .mis-title,.cer-title,.mar-title,.app-title{font-size:min(2.6rem,10vw)}
+  .mf-text,.detto-text{font-size:min(2.2rem,8.6vw)}
+}
+
+/* Stelle: solo quelle del voto medio nel giallo (un simbolo, non testo); quelle delle schede restano bianche */
+.rv-score .rv-stars{color:var(--titolo)}
+
+/* Brand: ogni logo porta alla sua pagina dello shop */
+.br-link{display:flex;align-items:center;justify-content:center;height:100%;color:inherit;text-decoration:none;transition:opacity .4s var(--ease)}
+.br-link:hover{opacity:.65}
+.br-logo .br-link img{height:62%}
+.br-tall .br-link img{height:88%}
+.br-s .br-link img{height:50%}
+.br-xs .br-link img{height:34%}
+
+/* CTA · pannello concierge: da destra su desktop, dal basso a tutto schermo su mobile */
+.cc{position:fixed;inset:0;z-index:150;display:flex;justify-content:flex-end;visibility:hidden;pointer-events:none;transition:visibility 0s .9s}
+.cc.is-open{visibility:visible;pointer-events:auto;transition:none}
+.cc-scrim{position:absolute;inset:0;background:rgb(22 22 21 / .55);opacity:0;transition:opacity .7s var(--ease)}
+.cc.is-open .cc-scrim{opacity:1}
+.cc-card{position:relative;display:flex;flex-direction:column;width:min(520px,92vw);height:100%;overflow:auto;overscroll-behavior:contain;background:var(--carta);color:var(--nero);padding:clamp(96px,12vh,128px) clamp(36px,4vw,60px) clamp(36px,5vh,56px);box-shadow:-30px 0 80px -30px rgb(0 0 0 / .6);transform:translateX(100%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.cc.is-open .cc-card{transform:none}
+.cc-card::before{content:"";position:absolute;inset:14px;border:1px dashed rgb(22 22 21 / .2);pointer-events:none}
+.cc-card > *{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.cc.is-open .cc-card > *{opacity:1;transform:none}
+.cc.is-open .cc-card > :nth-child(2){transition-delay:.25s}
+.cc.is-open .cc-card > :nth-child(3){transition-delay:.32s}
+.cc.is-open .cc-card > :nth-child(4){transition-delay:.4s}
+.cc.is-open .cc-card > :nth-child(5){transition-delay:.48s}
+.cc.is-open .cc-card > :nth-child(6){transition-delay:.56s}
+.cc-x{position:absolute;top:clamp(28px,4vh,44px);right:clamp(32px,3.5vw,52px);display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--nero);font:400 .7rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.cc-x [aria-hidden]{font:300 1.7rem/1 var(--serif);transition:transform .5s var(--ease)}
+.cc-x:hover [aria-hidden],.cc-x:focus-visible [aria-hidden]{transform:scale(1.1)}
+.cc-tag{font:400 .68rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgb(22 22 21 / .62);margin:0 0 22px}
+.cc .cc-title{font:400 clamp(2.1rem,2.9vw,2.8rem)/1.08 var(--disp);color:var(--nero);margin:0 0 22px;max-width:14ch;text-wrap:balance}
+.cc .open-now{margin:0 0 clamp(36px,6vh,56px);color:var(--nero)}
+.cc-opts{display:grid;border-top:1px solid rgb(22 22 21 / .18)}
+.cc-opt{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;min-height:68px;border-bottom:1px solid rgb(22 22 21 / .18);color:var(--nero);text-decoration:none;font:400 .7rem/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.cc-opt span{min-width:0;overflow-wrap:anywhere;font:400 1rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:rgb(22 22 21 / .75);text-align:right;transition:color .4s}
+.cc-opt::after{content:"\2192";font-family:var(--mono);transition:transform .5s var(--ease)}
+.cc-opt:hover span{color:var(--nero)}
+.cc-opt:hover::after{transform:translateX(5px)}
+.cc-info{display:grid;gap:4px;margin-top:auto;padding-top:clamp(36px,6vh,56px);font:400 .95rem/1.55 var(--serif);color:var(--nero)}
+.cc-info em{font-style:italic;color:rgb(22 22 21 / .7)}
+.cc :focus-visible{outline:2px solid var(--nero);outline-offset:3px}
+@media (max-width:900px){
+  .cc-scrim{display:none}
+  .cc-card{width:100%;height:100vh;height:100dvh;transform:translateY(100%);padding:calc(100px + env(safe-area-inset-top)) 28px calc(32px + env(safe-area-inset-bottom));box-shadow:none}
+  .cc-card::before{inset:10px}
+  .cc-x{top:calc(24px + env(safe-area-inset-top));right:26px}
+  .cc .cc-title{font-size:clamp(2rem,9vw,2.5rem)}
+  .cc-opt{grid-template-columns:auto 1fr}
+  .cc-opt::after{display:none}
+}
+@media (prefers-reduced-motion: reduce){.cc-card,.cc-scrim,.cc-card > *{transition:none}}
+
+/* Aperto ora: punto pieno se aperto, anello vuoto se chiuso (come la linea del tempo) */
+.open-now{display:flex;align-items:center;gap:10px;font:400 .72rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.on-dot{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.open-now.is-closed .on-dot{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.appuntamento .open-now{color:var(--nero)}
+
+/* CTA di contesto: stesso stile dei link di testo del sito */
+.cta-ctx-wrap{padding-top:clamp(28px,3vw,44px)}
+.motion .misura .cta-ctx-wrap{padding:0 var(--g)}
+.recensioni .cta-ctx-wrap{padding-inline:var(--g)}
+.cta-ctx{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--nota);text-decoration:none;font:400 .74rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.cta-word{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.cta-arrow{display:inline-block;transition:transform .5s var(--ease)}
+.cta-ctx:hover .cta-arrow{transform:translateX(4px)}
+
+
+/* bandiera nel footer: un anello come i social, la bandiera piccola al centro */
+.foot-social .lang-flag.in-foot{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px var(--riga);transform:none;transition:box-shadow .4s}
+.foot-social .lang-flag.in-foot svg{width:20px;height:20px;box-shadow:0 0 0 1px rgb(246 239 215 / .5)}
+.foot-social .lang-flag.in-foot::before{content:none}
+.foot-social .lang-flag.in-foot:hover{transform:none;box-shadow:inset 0 0 0 1px var(--carta)}
+
+/* Prenota flottante: su desktop un ago con filo (la sartoria); la parola esce al passaggio del mouse */
+@media (min-width:901px){
+  .prenota{display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-width:64px;height:64px;padding:0 5px;transition:background-color .5s var(--ease),color .5s var(--ease),padding .7s var(--ease);font-size:.74rem}
+  .prenota-ico{flex:none;width:54px;height:54px}
+  .prenota-word{order:-1;display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .7s var(--ease),opacity .5s var(--ease),margin .7s var(--ease)}
+  .prenota:hover,.prenota:focus-visible{padding-left:26px}
+  .prenota:hover .prenota-word,.prenota:focus-visible .prenota-word{max-width:8em;opacity:1;margin-right:14px}
+}
+@media (max-width:900px){.prenota-ico{display:none}}
+
+/* lingua nel footer: come i link legali, con la bandiera piccola */
+.foot-lang{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--riga);vertical-align:baseline}
+.foot-lang:hover{text-decoration-color:currentColor}
+.fl-flag{display:inline-block;width:14px;height:14px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgb(246 239 215 / .5);margin-right:7px;vertical-align:-2px}
+.fl-flag svg{display:block;width:100%;height:100%}
+.foot-lang:focus-visible{outline:2px solid var(--lino);outline-offset:4px}
+
+/* icona Prenota (calendario e metro): linee sottili a spessore fisso, riempimento del colore del bottone */
+.prenota-ico *{fill:var(--carta);stroke:currentColor;stroke-width:1.25px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.prenota-ico .l{fill:none}
+.prenota-ico .t{fill:none;stroke-width:.7px}
+.prenota.inv .prenota-ico *:not(.l):not(.t){fill:var(--nero)}
+
+/* Famiglia: niente filetto giallo; la citazione parte a distanza fissa dalla fine del titolo, non a metà pagina */
+.quote{border-left:0;padding:0}
+@media (min-width:901px){
+  .fam-grid{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(48px,6vw,104px);align-items:end}
+  .fam-title{max-width:5.75em}
+  html[lang="en"] .fam-title{max-width:6.7em}
+}
+
+/* ============ PROPORZIONE AUREA ============
+   Scala di Fibonacci (ogni passo × 1,618): 8 · 13 · 21 · 34 · 55 · 89 · 144 · 233 px.
+   I passi fluidi vanno dal valore mobile (390 px) a quello desktop (1440 px).
+   Fuori scala per scelta: hero e cornice dell'atelier (a tutto schermo), Su misura animato (fotogramma fisso). */
+:root{
+  --f3:13px; --f4:21px; --f5:34px; --f6:55px; --f7:89px; --f8:144px;
+  --sp-xl:clamp(89px,16.2vw,233px);   /* 89 → 233 */
+  --sp-l:clamp(55px,10vw,144px);    /* 55 → 144: respiro standard di sezione */
+  --sp-m:clamp(34px,6.2vw,89px);    /* 34 → 89 */
+  --sp-s:clamp(21px,3.8vw,55px);    /* 21 → 55 */
+  --sp-xs:clamp(13px,2.4vw,34px);   /* 13 → 34 */
+  --g:clamp(21px,3.8vw,55px);       /* margine laterale 21 → 55 */
+  --t-gap:clamp(34px,3.8vw,55px);   /* titolo → contenuto 34 → 55 */
+}
+.manifesto{padding:var(--sp-xl) var(--g) var(--sp-l)}
+.famiglia{padding:0 var(--g) var(--sp-l);gap:var(--t-gap)}
+.lanifici{padding-block:var(--sp-l)}
+.detto{padding:var(--sp-l) var(--g)}
+.misura{padding:var(--sp-l) var(--g)}
+.mis-head{gap:var(--f4)}
+.cards{gap:var(--sp-s)}
+.motion .misura{gap:var(--f5)}
+.motion .cards{gap:var(--sp-s)}
+.cerimonia{padding:var(--sp-l) var(--g)}
+.cer-head{gap:clamp(21px,2.4vw,34px)}
+.cer-card{gap:var(--f4)}
+.cer-card:nth-child(2){margin-top:var(--sp-l)}
+.cer-img{aspect-ratio:1/1.618}
+.marche{padding:var(--sp-l) var(--g) var(--sp-m)}
+.recensioni{padding:var(--sp-m) 0 var(--sp-l)}
+.rv-card{padding:clamp(21px,2.4vw,34px);gap:var(--f4);margin-right:clamp(13px,1.5vw,21px)}
+.appuntamento{padding:var(--sp-l) var(--g)}
+.foot{padding:var(--f5) var(--g) var(--f4)}
+@media (min-width:901px){
+  .fam-grid{column-gap:var(--sp-m)}
+  .card{grid-template-columns:1.618fr 1fr}
+  .card:nth-child(even){grid-template-columns:1fr 1.618fr}
+  .card-copy{padding:var(--f5)}
+  .cer-grid{gap:var(--sp-m)}
+}
+@media (max-width:900px){
+  .card-img{aspect-ratio:1.618/1}
+  .card-copy{padding:var(--f4)}
+  .cer-grid{gap:var(--f4)}
+  .foot{padding-bottom:var(--f7)}
+}
+
+/* metro animato: riempimento senza contorno (i bordi sono tracciati a parte), il tratto dietro al calendario è un filo più scuro */
+.prenota-ico .rb-fill{stroke:none}
+.prenota-ico .bk{fill:color-mix(in srgb,var(--carta) 84%,var(--nero))}
+
+/* Aperto ora: punto cotto (rosso pompeiano) che respira piano; chiuso = anello fermo */
+:root{--cotto:#C0543A}
+.open-now:not(.is-closed) .on-dot{background:var(--cotto);animation:on-breathe 3.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes on-breathe{0%,100%{opacity:1;box-shadow:0 0 0 0 rgb(192 84 58 / .4)}55%{opacity:.3;box-shadow:0 0 0 5px rgb(192 84 58 / 0)}}
+@media (prefers-reduced-motion: reduce){.open-now:not(.is-closed) .on-dot{animation:none}}
+
+/* Retaggio: niente sottolineatura; tappa finale della linea del tempo, corsivo dorato alla misura degli anni */
+.filo-more .mar-shop{border-bottom:0;padding:0;display:inline-flex;align-items:baseline;letter-spacing:0;text-transform:none}
+.filo-more .filo-word{font:italic 400 clamp(1.5rem,2.4vw,2.2rem)/1 var(--serif);letter-spacing:.01em;text-transform:none;text-decoration:none;background-image:var(--oro);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-block:.16em;margin-block:-.16em}
+.filo-more .filo-arrow{font:400 .95rem/1 var(--mono);color:var(--nota);margin-left:13px}
+.filo-more::before{transition:background-color .5s var(--ease)}
+.filo-more:has(.mar-shop:hover)::before,.filo-more:has(.mar-shop:focus-visible)::before{background:var(--carta)!important}
+.filo-more .mar-shop:focus-visible{outline:1px solid var(--carta);outline-offset:8px}
+
+/* Prenota (desktop): gioiello scuro, disegno in oro sottile su antracite */
+@media (min-width:901px){
+  .prenota,.prenota.inv,.prenota:hover,.prenota.inv:hover{background:var(--nero);color:var(--nota);box-shadow:inset 0 0 0 1px rgb(235 203 98 / .4),0 14px 34px -12px rgb(0 0 0 / .55)}
+  .prenota:hover,.prenota:focus-visible{box-shadow:inset 0 0 0 1px rgb(235 203 98 / .9),0 14px 34px -12px rgb(0 0 0 / .55)}
+  .prenota::after{mix-blend-mode:screen;opacity:0}
+  .prenota:hover::after,.prenota.inv::after{mix-blend-mode:screen;opacity:.3}
+  .prenota-ico *,.prenota.inv .prenota-ico *:not(.l):not(.t){fill:var(--nero);stroke:var(--titolo);stroke-width:1.1px}
+  .prenota-ico .l{fill:none}
+  .prenota-ico .t{fill:none;stroke:rgb(235 203 98 / .7);stroke-width:.6px}
+  .prenota-ico .rb-fill{stroke:none;fill:var(--nero)}
+  .prenota-ico .bk{fill:#252321}
+}
+
+/* Prenota (desktop), più sobrio: solo linee avorio sottili, niente oro, niente bagliore */
+@media (min-width:901px){
+  .prenota,.prenota.inv,.prenota:hover,.prenota.inv:hover{box-shadow:inset 0 0 0 1px rgb(239 232 218 / .22),0 14px 34px -14px rgb(0 0 0 / .5)}
+  .prenota:hover,.prenota:focus-visible{box-shadow:inset 0 0 0 1px rgb(239 232 218 / .6),0 14px 34px -14px rgb(0 0 0 / .5)}
+  .prenota::after,.prenota:hover::after,.prenota.inv::after{display:none}
+  .prenota-ico{width:44px;height:44px}
+  .prenota{padding:0 10px}
+  .prenota-ico *,.prenota.inv .prenota-ico *:not(.l):not(.t){stroke:rgb(239 232 218 / .88);stroke-width:1px}
+  .prenota-ico .t{stroke:rgb(239 232 218 / .38);stroke-width:.5px}
+  .prenota-ico .bk{fill:#1F1E1C}
+}
+
+/* icona Prenota, calendario a spirale: griglia dei giorni più tenue del contorno */
+.prenota-ico .g{fill:none;stroke:rgb(239 232 218 / .32);stroke-width:.5px}
+@media (min-width:901px){.prenota-ico{width:50px;height:50px}.prenota{padding:0 7px}}
+
+/* metro disegnato: tacche dei centimetri ben leggibili (prima erano troppo tenui) */
+@media (min-width:901px){.prenota-ico .t{stroke:rgb(239 232 218 / .7);stroke-width:.6px}}
+
+/* Prenota · metro da sarto giallo, riconoscibile */
+.prenota-ico .pi-back .rb-fill,.prenota-ico .pi-front .rb-fill{fill:var(--titolo);stroke:none}
+.prenota-ico .pi-back .l,.prenota-ico .pi-front .l{stroke:#8A6D1F;stroke-width:.8px}
+.prenota-ico .pi-back .t,.prenota-ico .pi-front .t{stroke:rgb(22 22 21 / .8);stroke-width:.7px}
+
+/* Prenota · taglia sulla scala aurea: anello 89 (f7), icona 76 = 89 - 13 (f3) */
+@media (min-width:901px){.prenota{min-width:89px;height:89px;padding:0 6.5px}.prenota-ico{width:76px;height:76px}}
+
+/* Prenota · riflesso che scorre lungo il metro */
+.prenota-ico .rb-sheen{fill:var(--carta);fill-opacity:.55;stroke:none}
+
+/* Titoli: tondo e corsivo dello stesso taglio (Libre Caslon Text), stesso spessore del tratto */
+h1,h2,h3,.mf-text,.menu nav a,.cc .cc-title,.bz h1{font-family:var(--serif)}
+/* Prenota · faccia interna del metro (parte dietro) un tono più scura */
+.prenota-ico .pi-back .rb-fill.rb-in{fill:color-mix(in srgb,var(--titolo) 70%,var(--nero))}
+
+/* Prenota · calendario più squadrato e sottile, nel beige del sito */
+.prenota-ico .pi-cal *,.prenota.inv .prenota-ico .pi-cal *{stroke:var(--carta);stroke-width:.75px}
+.prenota-ico .pi-cal .g{stroke:rgb(246 239 215 / .3);stroke-width:.4px}
+
+/* Pannello Prenota · cornice e righe continue nel giallo oro del sito (niente tratteggio) */
+.cc-card::before{border:1px solid transparent;border-image:var(--oro) 1}
+.cc .cc-opts{border-top:1px solid var(--titolo)}
+.cc .cc-opt{border-bottom:1px solid var(--titolo)}
+
+/* Recensioni · frecce di navigazione (stile degli anelli del sito) */
+.rv-nav{margin-left:auto;display:flex;gap:var(--f3)}
+.rv-arrow{display:grid;place-items:center;width:55px;height:55px;border-radius:50%;border:1px solid rgb(239 232 218 / .3);background:none;color:var(--corpo);font:400 1rem/1 var(--mono);cursor:pointer;transition:background-color .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.rv-arrow span{display:block;transition:transform .5s var(--ease)}
+.rv-arrow:hover,.rv-arrow:focus-visible{background:var(--carta);border-color:var(--carta);color:var(--nero)}
+.rv-prev:hover span{transform:translateX(-3px)}
+.rv-next:hover span{transform:translateX(3px)}
+.rv-arrow:focus-visible{outline:1px solid var(--carta);outline-offset:4px}
+@media (max-width:900px){.rv-arrow{width:44px;height:44px}}
+
+/* Prenota · calendario più sottile e essenziale: tratto finissimo, senza cornice interna, griglia appena accennata */
+.prenota-ico .pi-cal *,.prenota.inv .prenota-ico .pi-cal *{stroke:rgb(246 239 215 / .85);stroke-width:.5px}
+.prenota-ico .pi-cal rect.l{display:none}
+.prenota-ico .pi-cal .g{stroke:rgb(246 239 215 / .2);stroke-width:.35px}
+
+/* Marche · Le case che scegliamo (case in evidenza) */
+.hc{padding:var(--sp-m) var(--g) 0}
+.hc-title{font:400 clamp(1.6rem,2.6vw,2.4rem)/1.1 var(--serif);color:var(--titolo);margin:0 0 var(--sp-s)}
+.hc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-s)}
+.hc-card{display:grid;align-content:start;gap:var(--f4)}
+.hc-photo{aspect-ratio:1.618/1;display:grid;place-items:center;border:1px solid var(--riga);background:rgb(239 232 218 / .03);font:400 .66rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgb(239 232 218 / .42);text-align:center;padding:var(--f3)}
+.hc-logo{display:flex;align-items:center;min-height:34px}
+.hc-logo img{height:30px;width:auto;max-width:62%;object-fit:contain;object-position:left center;filter:brightness(0) invert(.88) sepia(.15) saturate(1.5)}
+.hc-why{font:italic 400 clamp(1rem,1.2vw,1.15rem)/1.5 var(--serif);color:rgb(239 232 218 / .6);max-width:34ch}
+.hc-link{justify-self:start}
+@media (max-width:900px){.hc-list{grid-template-columns:1fr;gap:var(--sp-m)}}
+
+/* Prenota · prima del passaggio del mouse: solo il disegno, senza cerchio */
+@media (min-width:901px){
+  .prenota{transition:background-color .5s var(--ease),color .5s var(--ease),padding .7s var(--ease),box-shadow .5s var(--ease)}
+  .prenota:not(:hover):not(:focus-visible),.prenota.inv:not(:hover):not(:focus-visible){background:transparent;box-shadow:none}
+  .prenota-ico{transition:filter .5s var(--ease)}
+  .prenota:not(:hover):not(:focus-visible) .prenota-ico{filter:drop-shadow(0 6px 14px rgb(22 22 21 / .6))}
+}
+
+/* Le case che scegliamo · allineamento con il resto della sezione */
+.marche .hc{padding:var(--sp-m) 0 0}
+.marche .hc-list{margin-top:var(--sp-s)}
+
+/* Prenota · calendario in beige scuro invece del nero */
+.prenota .prenota-ico .pi-cal :is(rect,circle):not(.l):not(.t),.prenota.inv .prenota-ico .pi-cal :is(rect,circle):not(.l):not(.t){fill:#6B5D4A}
+
+/* Prenota · righe del calendario piu chiare sul beige scuro */
+.prenota .prenota-ico .pi-cal *,.prenota.inv .prenota-ico .pi-cal *{stroke:#F6EFD7}
+.prenota .prenota-ico .pi-cal .g,.prenota.inv .prenota-ico .pi-cal .g{stroke:rgb(246 239 215 / .55)}

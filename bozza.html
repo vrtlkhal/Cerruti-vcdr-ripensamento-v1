@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagina non inclusa — Cerruti Roma dal 1948</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root{--nero:#161615;--carta:#F6EFD7;--carbone:#1E1D1C;--lino:#EBCB62;--giallo:#EBCB62;--muto:rgb(235 203 98 / .62);--riga:rgb(246 239 215 / .16);--g:clamp(16px,4vw,64px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--carbone);color:var(--giallo)}
+  body{display:grid;place-items:center;padding:32px var(--g);text-align:center;font:400 1.05rem/1.6 "Libre Caslon Text",Georgia,serif}
+  main{display:grid;gap:24px;justify-items:center;max-width:34rem}
+  img{width:220px;height:auto}
+  .tag{font:400 .75rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#EFE8DA}
+  h1{font:400 clamp(2rem,6vw,3.4rem)/1.08 "Libre Caslon Display",Georgia,serif}
+  p{color:#F6E49A;font-family:"Libre Caslon Text",Georgia,serif;font-style:italic}
+  a.back{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;border-radius:999px;background:var(--carta);color:var(--nero);text-decoration:none;font:400 .74rem/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+  a.back:hover{background:var(--nero);color:var(--carta);box-shadow:inset 0 0 0 1px var(--riga)}
+
+/* Lingua: si vede solo la bandiera della lingua non visualizzata, in basso a sinistra */
+.lang-flag{position:fixed;left:var(--g);bottom:clamp(28px,calc(3vw + 14px),46px);z-index:44;width:24px;height:24px;padding:0;border:0;border-radius:50%;overflow:visible;cursor:pointer;background:#161615;box-shadow:0 0 0 1px rgb(246 239 215 / .7),0 3px 10px rgb(0 0 0 / .35);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lang-flag svg{display:block;width:100%;height:100%;border-radius:50%}
+.lang-flag::before{content:"";position:absolute;inset:-10px}
+.lang-flag:hover,.lang-flag:active{transform:scale(1.2)}
+.lang-flag:focus-visible{outline:2px solid var(--lino);outline-offset:4px}
+@media (max-width:900px){.lang-flag{left:20px;bottom:calc(33px + env(safe-area-inset-bottom))}}
+h1{background-image:linear-gradient(180deg,#F4DB80 0%,#EBCB62 52%,#E6C45C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+</style>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+<main>
+  <a href="index.html" aria-label="Torna alla homepage"><img src="assets/logo/cerruti-horizontal-ivory.png" alt="Cerruti Roma dal 1948" width="1024" height="272"></a>
+  <span class="tag">Bozza · solo homepage</span>
+  <h1 id="titolo">Questa pagina non fa parte della bozza</h1>
+  <p>Questa bozza presenta soltanto la homepage, come proposta per una nuova direzione di design.</p>
+  <a class="back" href="index.html">Torna alla homepage</a>
+</main>
+<script>
+  var T = window.cerT || String;
+  window.cerI18n && cerI18n.apply();
+  var nomi = { 'chi-siamo': 'Retaggio', 'su-misura': 'Su Misura', 'cerimonia': 'Cerimonia', 'contatti': 'Contatti', 'heritage': 'Heritage' };
+  var p = new URLSearchParams(location.search).get('p');
+  if (nomi[p]) {
+    document.getElementById('titolo').textContent = T('La pagina “' + nomi[p] + '” non fa parte di questa bozza');
+    document.title = T(nomi[p] + ' (non inclusa) — Cerruti Roma dal 1948');
+  }
+</script>
+</body>
+</html>
