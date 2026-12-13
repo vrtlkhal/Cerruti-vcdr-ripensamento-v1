@@ -725,3 +725,50 @@ h1,h2,h3,.mf-text,.menu nav a,.cc .cc-title,.bz h1{font-family:var(--serif)}
 /* Telefono · pulsanti contatti a tutta larghezza; la bolla WhatsApp lascia il posto al footer */
 @media (max-width:600px){.app-actions{flex-direction:column;align-items:stretch}.app-actions .btn{width:100%}}
 @media (max-width:900px){.wa-float{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,opacity .3s,visibility .3s}.wa-float.is-off{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* ===== Quiet luxury · dicembre 2026 ===== */
+/* 1 · l'oro solo su tre titoli (hero, Su Misura, Cerimonia); il resto in avorio */
+:is(.mf-text,.fam-title,.ate-title,.mis-title,.mar-title,.hc-title,.nodo strong,.filo-more .filo-word),
+:is(.mf-text,.fam-title,.ate-title,.mis-title,.mar-title,.hc-title,.nodo strong,.filo-more .filo-word) *{background-image:none!important;-webkit-text-fill-color:currentColor!important;color:var(--carta)!important}
+
+/* 2 · inviti: corsivo serif, niente maiuscole spaziate; il Prenota del footer diventa un filo */
+.cta-ctx,.mar-shop:not(.fam-link),.rv-count{font:italic 400 clamp(1.05rem,1.2vw,1.2rem)/1.3 var(--serif);letter-spacing:.005em;text-transform:none;color:var(--accento)}
+.cta-ctx .cta-arrow{font-style:normal}
+.foot-social .foot-book{background:transparent;color:var(--carta)!important;box-shadow:inset 0 0 0 1px rgb(246 239 215 / .55)}
+
+/* 3 · WhatsApp: niente verde, disco antracite con filo avorio */
+@media (max-width:900px){
+  .wa-float{background:var(--carbone);color:var(--carta);box-shadow:inset 0 0 0 1px rgb(246 239 215 / .55),0 8px 22px -6px rgb(0 0 0 / .55)}
+  .wa-float:hover,.wa-float:focus-visible{box-shadow:inset 0 0 0 1px var(--carta),0 12px 28px -6px rgb(0 0 0 / .6)}
+}
+
+/* 4 · capitoli come un indice: numero romano + corsivo serif */
+body{counter-reset:cap}
+.chap{counter-increment:cap;font:italic 400 clamp(1rem,1.2vw,1.15rem)/1.2 var(--serif);letter-spacing:.01em;text-transform:none}
+.chap::before{content:counter(cap,upper-roman) "\00a0\00b7\00a0";font-style:normal;letter-spacing:.06em}
+
+/* 5 · un solo respiro di sezione (--sp-l) */
+.marche{padding-bottom:var(--sp-l)}
+.recensioni{padding-top:var(--sp-l)}
+
+/* 6 · una sola grana fotografica: calda e smorzata; le foto cerimonia, piu brillanti, si allineano */
+main img[src*="assets/img/"]{filter:sepia(.08) saturate(.9)}
+.cerimonia img[src*="assets/img/"]{filter:sepia(.22) saturate(.7) contrast(1.04) brightness(.9)}
+
+/* 8 · recensioni: una alla volta, grande corsivo; voto e conteggio piccoli */
+.rv-head{align-items:center}
+.rv-score{gap:10px;align-items:baseline}
+.rv-num{font:400 clamp(1.3rem,1.8vw,1.6rem)/1 var(--serif);color:var(--nota)}
+.rv-score .rv-stars{font-size:.8rem;color:var(--nota);opacity:.7}
+.rv-marquee.is-one{overflow:visible;padding:0 var(--g);outline-offset:8px}
+.rv-marquee.is-one .rv-track{display:grid;width:auto;max-width:1100px}
+.rv-marquee.is-one .rv-card{grid-area:1/1;width:auto;margin:0;padding:0;background:none;border:0;gap:var(--sp-xs);opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 1s}
+.rv-marquee.is-one .rv-card.is-on{opacity:1;visibility:visible}
+.rv-marquee.is-one .rv-card .rv-stars{display:none}
+.rv-marquee.is-one .rv-card blockquote p{font:italic 400 clamp(1.4rem,2.6vw,2.4rem)/1.38 var(--serif);max-width:32ch;text-wrap:pretty}
+.rv-marquee.is-one .rv-name::before{content:"\2014\00a0"}
+.rv-pos{margin-top:var(--sp-s);font:400 .7rem/1 var(--mono);letter-spacing:.2em;color:var(--nota);opacity:.6}
+
+/* recensioni: il contatore 01 / 14 accanto alle frecce */
+.rv-nav{align-items:center}
+.rv-nav .rv-pos{margin:0 var(--f4) 0 0}

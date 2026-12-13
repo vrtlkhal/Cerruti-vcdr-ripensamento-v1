@@ -52,102 +52,61 @@
   /* ---------- Recensioni: nastro orizzontale infinito ----------
      Scorre da solo e si può trascinare in entrambe le direzioni (mouse, dito, trackpad), con inerzia.
      Le carte vengono clonate quanto basta a coprire lo schermo; la posizione si avvolge su sé stessa. */
+  /* Recensioni: una alla volta, grande, in corsivo; avanzano da sole piano (8 s), frecce, swipe e tastiera */
   var rv = document.querySelector('.rv-marquee');
   if (rv) (function () {
-    var track = rv.querySelector('.rv-track');
-    var originals = Array.prototype.slice.call(track.children);
-    var AUTO = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 38; // px al secondo
-    var setW = 0, x = 0, vel = 0, drag = false, hover = false, visible = true;
-    var lastX = 0, lastT = 0, prevT = 0, raf = 0;
-
-    function build() {
-      track.querySelectorAll('[data-clone]').forEach(function (n) { n.remove(); });
-      var first = originals[0], last = originals[originals.length - 1];
-      setW = last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(last).marginRight) - first.offsetLeft;
-      var copies = Math.ceil(rv.clientWidth / setW) + 1;
-      for (var i = 0; i < copies; i++) originals.forEach(function (li) {
-        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-clone', ''); track.appendChild(c);
-      });
-      render();
+    var cards = Array.prototype.slice.call(rv.querySelectorAll('.rv-card'));
+    if (!cards.length) return;
+    var T = window.cerT || function (s) { return s; };
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, n = cards.length, timer = 0, hold = false, seen = true, x0 = null;
+    rv.classList.add('is-one');
+    var pos = document.createElement('p'); pos.className = 'rv-pos'; pos.setAttribute('aria-hidden', 'true');
+    rv.appendChild(pos);
+    function two(k) { return (k < 10 ? '0' : '') + k; }
+    function show(k) {
+      i = (k + n) % n;
+      cards.forEach(function (c, j) { var on = j === i; c.classList.toggle('is-on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+      pos.textContent = two(i + 1) + ' / ' + two(n);
     }
-    function render() {
-      x = ((x % setW) - setW) % setW; // sempre in [-setW, 0)
-      track.style.transform = 'translate3d(' + x + 'px,0,0)';
+    function arm() {
+      clearTimeout(timer);
+      if (!still && !hold && seen) timer = setTimeout(function () { show(i + 1); arm(); }, 8000);
     }
-    function tick(t) {
-      raf = 0;
-      if (!visible) return;
-      var dt = prevT ? Math.min((t - prevT) / 1000, 0.05) : 0; prevT = t;
-      if (!drag) {
-        if (glide) { var g = Math.abs(glide) < 0.5 ? glide : glide * Math.min(1, dt * 7); x += g; glide -= g; }
-        x += vel * dt;
-        vel *= Math.pow(0.04, dt);                  // inerzia che si spegne
-        x -= (hover ? AUTO * 0.3 : AUTO) * dt;      // deriva lenta, rallenta sotto il mouse
-      }
-      render();
-      raf = requestAnimationFrame(tick);
-    }
-    function start() { if (!raf) { prevT = 0; raf = requestAnimationFrame(tick); } }
+    show(0); arm();
 
-    rv.classList.add('is-loop');
-    build();
-    start();
-
-    /* frecce: una carta alla volta, con scivolata morbida (si sommano se cliccate di seguito) */
-    var glide = 0, head = document.querySelector('.rv-head'), T = window.cerT || function (s) { return s; };
+    var head = document.querySelector('.rv-head');
     if (head) {
       var nav = document.createElement('div'); nav.className = 'rv-nav';
-      [['prev', 'Recensione precedente', '←', 1], ['next', 'Recensione successiva', '→', -1]].forEach(function (d) {
+      [['prev', 'Recensione precedente', '←', -1], ['next', 'Recensione successiva', '→', 1]].forEach(function (d) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-arrow rv-' + d[0];
         b.setAttribute('aria-label', T(d[1])); b.innerHTML = '<span aria-hidden="true">' + d[2] + '</span>';
-        b.addEventListener('click', function () {
-          var c = originals[0], step = c.offsetWidth + parseFloat(getComputedStyle(c).marginRight);
-          vel = 0; glide += d[3] * step; start();
-        });
+        b.addEventListener('click', function () { show(i + d[3]); arm(); });
         nav.appendChild(b);
       });
+      nav.insertBefore(pos, nav.firstChild);
       head.appendChild(nav);
     }
-
-    rv.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      glide = 0; drag = true; vel = 0; lastX = e.clientX; lastT = performance.now();
-      rv.classList.add('is-drag');
-      try { rv.setPointerCapture(e.pointerId); } catch (err) {}
+    function pause(v) { return function () { hold = v; arm(); }; }
+    rv.addEventListener('mouseenter', pause(true));
+    rv.addEventListener('mouseleave', pause(false));
+    rv.addEventListener('focusin', pause(true));
+    rv.addEventListener('focusout', pause(false));
+    rv.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    rv.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); arm(); }
     });
-    rv.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var now = performance.now(), dx = e.clientX - lastX, dt = Math.max((now - lastT) / 1000, 0.001);
-      x += dx; vel = vel * 0.6 + (dx / dt) * 0.4;
-      lastX = e.clientX; lastT = now;
-    });
-    function release() {
-      if (!drag) return;
-      drag = false; rv.classList.remove('is-drag');
-      if (performance.now() - lastT > 80) vel = 0;  // fermo prima di lasciare: niente lancio
-      vel = Math.max(-2500, Math.min(2500, vel));
-    }
-    rv.addEventListener('pointerup', release);
-    rv.addEventListener('pointercancel', release);
-    rv.addEventListener('lostpointercapture', release);
-    // trackpad / rotella orizzontale (lo scroll verticale passa alla pagina)
-    rv.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); x -= e.deltaX; vel = 0; }
-    }, { passive: false });
-    rv.addEventListener('mouseenter', function () { hover = true; });
-    rv.addEventListener('mouseleave', function () { hover = false; });
-    // tastiera: frecce sinistra/destra
+    rv.addEventListener('pointercancel', function () { x0 = null; });
     rv.setAttribute('tabindex', '0');
-    rv.setAttribute('aria-label', (window.cerT || String)('Recensioni: trascina o usa le frecce per scorrere'));
     rv.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { vel = -900; e.preventDefault(); }
-      if (e.key === 'ArrowLeft') { vel = 900; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { show(i + 1); arm(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(i - 1); arm(); e.preventDefault(); }
     });
-    // fuori schermo si ferma (niente lavoro inutile)
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
-      visible = en[0].isIntersecting; if (visible) start();
+      seen = en[0].isIntersecting; arm();
     }).observe(rv);
-    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 150); });
   })();
 
   if (!motion || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
