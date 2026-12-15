@@ -41,8 +41,8 @@
       'Over 500 fabric variants, updated every season to follow the latest trends.',
     'L’eleganza è la sola bellezza che non sfiorisce mai.': 'Elegance is the only beauty that never&nbsp;fades.',
     'Eccellenza sartoriale': 'Excellence in Sartoria',
-    'La selezione dei tessuti è ricchissima, perdersi tra lane pregiate, tweed inglesi e flanelle italiane è uno dei momenti fondamentali per la scelta dell’abito perfetto.':
-      'The selection of fabrics is vast: losing yourself among fine wools, English tweeds and Italian flannels is one of the key moments in choosing the perfect suit.',
+    'Realizziamo capi Made to Measure con la stessa cura e precisione di un sarto tradizionale. La selezione dei tessuti è ricchissima, perdersi tra lane pregiate, tweed inglesi e flanelle italiane è uno dei momenti fondamentali per la scelta dell’abito perfetto.':
+      'We make Made to Measure garments with the same care and precision as a traditional tailor. The selection of fabrics is vast: losing yourself among fine wools, English tweeds and Italian flannels is one of the key moments in choosing the perfect suit.',
     'Il cliente ha l’opportunità, già dalla prima prova, di indossare un capo test per aiutarlo nella scelta del modello finale.':
       'From the very first fitting, the client can wear a test garment to help choose the final model.',
     'In soli 30 giorni lavorativi, o 15 giorni su richiesta, il capo è pronto per il ritiro in negozio.':
