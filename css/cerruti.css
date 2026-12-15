@@ -772,3 +772,6 @@ main img[src*="assets/img/"]{filter:sepia(.08) saturate(.9)}
 /* recensioni: il contatore 01 / 14 accanto alle frecce */
 .rv-nav{align-items:center}
 .rv-nav .rv-pos{margin:0 var(--f4) 0 0}
+
+/* Recensioni: etichetta discreta accanto al conteggio */
+.rv-sel{font:400 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nota)}

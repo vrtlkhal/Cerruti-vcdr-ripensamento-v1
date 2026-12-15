@@ -40,6 +40,7 @@
     'Oltre 500 varianti di stoffe aggiornate stagionalmente secondo le ultime tendenze.':
       'Over 500 fabric variants, updated every season to follow the latest trends.',
     'L’eleganza è la sola bellezza che non sfiorisce mai.': 'Elegance is the only beauty that never&nbsp;fades.',
+    'Una selezione delle recensioni': 'A selection of reviews',
     'Eccellenza sartoriale': 'Excellence in Sartoria',
     'Realizziamo capi Made to Measure con la stessa cura e precisione di un sarto tradizionale. La selezione dei tessuti è ricchissima, perdersi tra lane pregiate, tweed inglesi e flanelle italiane è uno dei momenti fondamentali per la scelta dell’abito perfetto.':
       'We make Made to Measure garments with the same care and precision as a traditional tailor. The selection of fabrics is vast: losing yourself among fine wools, English tweeds and Italian flannels is one of the key moments in choosing the perfect suit.',
