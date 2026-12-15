@@ -38,7 +38,7 @@
   var phi = 0;
   draw(phi);
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var btn = svg.closest('a, button'), hold = false, v = 1, last = null, SPEED = TAU / 8000; /* un giro ogni 8 s */
+  var btn = svg.closest('a, button'), hold = false, v = 1, last = null, SPEED = TAU / 16000; /* un giro ogni 16 s */
   if (btn) {
     btn.addEventListener('mouseenter', function () { hold = true; });
     btn.addEventListener('mouseleave', function () { hold = false; });
