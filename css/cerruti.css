@@ -775,3 +775,8 @@ main img[src*="assets/img/"]{filter:sepia(.08) saturate(.9)}
 
 /* Recensioni: etichetta discreta accanto al conteggio */
 .rv-sel{font:400 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nota)}
+
+/* Leggibilità: ogni sezione dipinge il proprio fondo, così il testo resta sempre sul colore per cui è pensato
+   (prima il fondo del body cambiava al 60% dello schermo e la sezione precedente restava visibile sul colore sbagliato) */
+[data-bg="nero"]{background:var(--carbone)}
+[data-bg="carta"]{background:var(--carta)}

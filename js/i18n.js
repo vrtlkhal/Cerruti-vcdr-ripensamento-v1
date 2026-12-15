@@ -213,7 +213,7 @@
       /* sul telefono la bandiera resta solo sulla hero: piu giu coprirebbe il testo (resta quella del footer) */
       var inFoot = false, inHero = true, hero = document.querySelector('.hero'), mq = window.matchMedia('(max-width:900px)');
       var wa = document.querySelector('.wa-float');
-      var upd = function () { b.classList.toggle('is-off', inFoot || (mq.matches && !inHero)); if (wa) wa.classList.toggle('is-off', inFoot); };
+      var upd = function () { b.classList.toggle('is-off', inFoot || !inHero); if (wa) wa.classList.toggle('is-off', inFoot); };
       new IntersectionObserver(function (es) { inFoot = es[0].isIntersecting; upd(); }).observe(foot);
       if (hero) new IntersectionObserver(function (es) { inHero = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -60% 0px' }).observe(hero);
     }
