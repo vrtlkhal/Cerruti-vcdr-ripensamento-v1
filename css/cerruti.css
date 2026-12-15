@@ -760,13 +760,6 @@ main img[src*="assets/img/"]{filter:sepia(.08) saturate(.9)}
 .rv-score{gap:10px;align-items:baseline}
 .rv-num{font:400 clamp(1.3rem,1.8vw,1.6rem)/1 var(--serif);color:var(--nota)}
 .rv-score .rv-stars{font-size:.8rem;color:var(--nota);opacity:.7}
-.rv-marquee.is-one{overflow:visible;padding:0 var(--g);outline-offset:8px}
-.rv-marquee.is-one .rv-track{display:grid;width:auto;max-width:1100px}
-.rv-marquee.is-one .rv-card{grid-area:1/1;width:auto;margin:0;padding:0;background:none;border:0;gap:var(--sp-xs);opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 1s}
-.rv-marquee.is-one .rv-card.is-on{opacity:1;visibility:visible}
-.rv-marquee.is-one .rv-card .rv-stars{display:none}
-.rv-marquee.is-one .rv-card blockquote p{font:italic 400 clamp(1.4rem,2.6vw,2.4rem)/1.38 var(--serif);max-width:32ch;text-wrap:pretty}
-.rv-marquee.is-one .rv-name::before{content:"\2014\00a0"}
 .rv-pos{margin-top:var(--sp-s);font:400 .7rem/1 var(--mono);letter-spacing:.2em;color:var(--nota);opacity:.6}
 
 /* recensioni: il contatore 01 / 14 accanto alle frecce */
@@ -801,3 +794,18 @@ html:not(.tone-carta) :is(.detto,.appuntamento){--ink:#F6EFD7}
 .hero-title{font-size:clamp(2.3rem,5.2vw,6rem);line-height:1.02;letter-spacing:-.01em;max-width:none;text-wrap:balance}
 .fam-title,.ate-title,.lan-title,.mis-title,.cer-title,.mar-title,.app-title{max-width:26ch;line-height:1.08;text-wrap:balance}
 @media (max-width:600px){.fam-title,.ate-title,.lan-title,.mis-title,.motion .mis-title,.cer-title,.mar-title,.app-title{font-size:min(2.2rem,9vw)}}
+
+/* Recensioni: carte incorniciate come prima, ma una alla volta in primo piano, con la successiva che si intravede */
+.rv-marquee.is-mix{overflow:hidden;padding:0 var(--g);touch-action:pan-y;outline-offset:8px}
+.rv-marquee.is-mix .rv-track{position:relative;display:flex;align-items:stretch;width:auto;transition:transform 1.1s var(--ease)}
+.rv-marquee.is-mix .rv-card{width:clamp(300px,36vw,540px);margin:0 clamp(16px,2vw,28px) 0 0;padding:clamp(24px,2.8vw,40px);gap:var(--sp-xs);align-content:space-between;background:color-mix(in srgb,var(--corpo) 4%,transparent);border:.75px solid color-mix(in srgb,var(--corpo) 22%,transparent);opacity:.38;transition:opacity 1.1s var(--ease)}
+.rv-marquee.is-mix .rv-card.is-on{opacity:1}
+.rv-marquee.is-mix .rv-card .rv-stars{font-size:.75rem;letter-spacing:.2em;color:var(--nota);opacity:.75}
+.rv-marquee.is-mix .rv-card blockquote p{font:italic 400 clamp(1.2rem,1.7vw,1.6rem)/1.42 var(--serif);text-wrap:pretty}
+.rv-marquee.is-mix .rv-name::before{content:"\2014\00a0"}
+@media (max-width:600px){.rv-marquee.is-mix .rv-card{width:84vw}}
+@media (prefers-reduced-motion:reduce){.rv-marquee.is-mix .rv-track,.rv-marquee.is-mix .rv-card{transition:none}}
+/* Sottolineature: 25% più sottili */
+*{text-decoration-thickness:.75px!important}
+.cer-name{background-size:0 .75px}
+.cer-card:hover .cer-name{background-size:100% .75px}

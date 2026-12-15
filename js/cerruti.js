@@ -60,7 +60,13 @@
     var T = window.cerT || function (s) { return s; };
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var i = 0, n = cards.length, timer = 0, hold = false, seen = true, x0 = null;
-    rv.classList.add('is-one');
+    rv.classList.add('is-mix');
+    var track = rv.querySelector('.rv-track');
+    function place() {
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.style.transform = 'translateX(' + (-Math.min(cards[i].offsetLeft, max)) + 'px)';
+    }
+    window.addEventListener('resize', function () { place(); });
     var pos = document.createElement('p'); pos.className = 'rv-pos'; pos.setAttribute('aria-hidden', 'true');
     rv.appendChild(pos);
     function two(k) { return (k < 10 ? '0' : '') + k; }
@@ -68,6 +74,7 @@
       i = (k + n) % n;
       cards.forEach(function (c, j) { var on = j === i; c.classList.toggle('is-on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
       pos.textContent = two(i + 1) + ' / ' + two(n);
+      place();
     }
     function arm() {
       clearTimeout(timer);
