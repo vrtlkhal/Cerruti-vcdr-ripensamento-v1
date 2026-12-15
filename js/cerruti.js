@@ -327,6 +327,7 @@
     if (hit.tone !== currentTone) {
       currentTone = hit.tone;
       ctaEl.classList.toggle('inv', currentTone === tones.carta);
+      document.documentElement.classList.toggle('tone-carta', currentTone === tones.carta);
       gsap.to(body, { backgroundColor: currentTone, duration: 1.6, ease: 'power2.inOut', overwrite: 'auto' });
     }
   }

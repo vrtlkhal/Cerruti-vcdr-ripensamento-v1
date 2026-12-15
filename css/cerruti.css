@@ -776,7 +776,22 @@ main img[src*="assets/img/"]{filter:sepia(.08) saturate(.9)}
 /* Recensioni: etichetta discreta accanto al conteggio */
 .rv-sel{font:400 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nota)}
 
-/* Leggibilità: ogni sezione dipinge il proprio fondo, così il testo resta sempre sul colore per cui è pensato
-   (prima il fondo del body cambiava al 60% dello schermo e la sezione precedente restava visibile sul colore sbagliato) */
-[data-bg="nero"]{background:var(--carbone)}
-[data-bg="carta"]{background:var(--carta)}
+/* Leggibilità con il fondo che sfuma: il testo delle sezioni ai confini chiaro/scuro segue il tono del fondo */
+@property --titolo{syntax:'<color>';inherits:true;initial-value:#EBCB62}
+@property --accento{syntax:'<color>';inherits:true;initial-value:#EFE8DA}
+@property --corpo{syntax:'<color>';inherits:true;initial-value:#EFE8DA}
+@property --nota{syntax:'<color>';inherits:true;initial-value:#EFE8DA}
+@property --carta{syntax:'<color>';inherits:true;initial-value:#F6EFD7}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#161615}
+.lanifici,.misura,.recensioni,.detto,.appuntamento{transition:--titolo 1.6s,--accento 1.6s,--corpo 1.6s,--nota 1.6s,--carta 1.6s,--ink 1.6s}
+html.tone-carta :is(.lanifici,.misura,.recensioni){--titolo:#161615;--accento:#161615;--corpo:#161615;--nota:#161615;--carta:#161615}
+html.tone-carta .lan-title,html.tone-carta .lan-title *{background-image:none!important;-webkit-text-fill-color:currentColor!important;color:#161615!important}
+.misura .card{--titolo:#EBCB62;--accento:#EFE8DA;--corpo:#EFE8DA;--nota:#EFE8DA;--carta:#F6EFD7}
+.rv-arrow{border-color:color-mix(in srgb,var(--corpo) 30%,transparent)}
+html.tone-carta .rv-arrow:hover,html.tone-carta .rv-arrow:focus-visible{color:#F6EFD7}
+html:not(.tone-carta) :is(.detto,.appuntamento){--ink:#F6EFD7}
+.detto,.detto-text,.app-title,.appuntamento .chap,.app-info dt,.appuntamento .open-now{color:var(--ink)}
+.app-info dd{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.app-info{border-top-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.appuntamento .btn-line{border-color:var(--ink);color:var(--ink)}
+.appuntamento .btn-ink{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}
